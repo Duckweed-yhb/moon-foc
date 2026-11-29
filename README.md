@@ -315,7 +315,17 @@ python -m http.server 8765             # 仓库根目录执行，然后打开 ht
 产物与页面同目录且不依赖 CDN，直接双击 `docs/demo/index.html` 也能看。全量网格在 node 下跑完约 127 ms，页面加载没有可感知的等待。档数写在 `examples/web_demo/main.mbt` 的扫掠范围和页面的滑块范围两处，改档数要同时改。GitHub Pages 托管需要在仓库设置里把 `docs/` 设为发布源，这一步不在仓库内。
 ## 测试
 
-CI 配置包含格式检查、wasm / wasm-gc / js / native 四目标的严格检查、构建与测试，运行 demo、waveform、reject_demo、foc_sim、speed_loop 五个 native 示例，并检查发布元数据一致性。四后端本地验证结果见本文开头。
+### 独立闭环参考
+
+`scripts/check_closed_loop_reference.py` 不导入 MoonBit 库，按文档给出的离散 PI、条件积分和零速 q 轴 RL 方程独立重算 `examples/foc_sim` 的 0.2 s 电流环轨迹，再与 MoonBit 输出的 10 个采样点和终值逐项比较：
+
+```bash
+python scripts/check_closed_loop_reference.py
+```
+
+该检查已接入 CI。它验证的是当前简化模型和控制器离散实现的一致性，不等同于真实电机、逆变器或 HIL 验证。
+
+CI 配置包含格式检查、wasm / wasm-gc / js / native 四目标的严格检查、构建与测试，运行 demo、waveform、reject_demo、design_report、foc_sim、speed_loop 六个 native 示例，执行独立 Python 闭环对照，并检查发布元数据一致性。四后端本地验证结果见本文开头。
 
 ```
 moon check --deny-warn --target wasm-gc
