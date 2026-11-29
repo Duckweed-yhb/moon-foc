@@ -403,7 +403,7 @@ python -m http.server 8765             # run from the repo root, then open http:
 The artifact sits next to the page and needs no CDN, so opening `docs/demo/index.html` directly also works. The full grid takes about 127 ms under node, so page load has no perceptible delay. The step counts live in two places - the sweep ranges in `examples/web_demo/main.mbt` and the slider ranges on the page - and both must be changed together. GitHub Pages hosting needs `docs/` to be set as the publishing source in the repository settings; that step is outside the repo.
 ## Test
 
-CI runs formatting, a wasm / wasm-gc / js / native matrix of strict checks, builds and tests, six native examples (demo, waveform, reject_demo, design_report, foc_sim, speed_loop), and release metadata checks. Current working-tree tests pass 186/186 on native, js, wasm-gc and wasm.
+CI runs formatting, a wasm / wasm-gc / js / native matrix of strict checks, builds and tests, six native examples (demo, waveform, reject_demo, design_report, foc_sim, speed_loop), and release metadata checks. `scripts/check_closed_loop_reference.py` independently checks the current loop; `scripts/check_speed_load_reference.py` reimplements both PI loops, the simplified PMSM and the single-inertia load in Python and compares 16 speed/load-step response metrics at 40 Hz and 20 Hz. Current working-tree tests pass 186/186 on native, js, wasm-gc and wasm.
 
 ```
 moon check --deny-warn --target wasm-gc

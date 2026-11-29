@@ -69,6 +69,9 @@ jobs:
       - name: Compare closed loop with independent Python reference
         run: python3 scripts/check_closed_loop_reference.py
 
+      - name: Compare speed loop and load step with independent Python model
+        run: python3 scripts/check_speed_load_reference.py
+
   release-meta:
     name: release metadata
     runs-on: ubuntu-latest

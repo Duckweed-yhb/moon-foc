@@ -323,9 +323,15 @@ python -m http.server 8765             # 仓库根目录执行，然后打开 ht
 python scripts/check_closed_loop_reference.py
 ```
 
+`scripts/check_speed_load_reference.py` 进一步独立重算速度 PI、电流 PI、简化 PMSM 与单惯量机械方程，对照 40 Hz / 20 Hz 两组速度环的上升、峰值、1 N·m 负载阶跃跌落与恢复、末段转速范围和稳态电流，共 16 个指标：
+
+```bash
+python scripts/check_speed_load_reference.py
+```
+
 该检查已接入 CI。它验证的是当前简化模型和控制器离散实现的一致性，不等同于真实电机、逆变器或 HIL 验证。
 
-CI 配置包含格式检查、wasm / wasm-gc / js / native 四目标的严格检查、构建与测试，运行 demo、waveform、reject_demo、design_report、foc_sim、speed_loop 六个 native 示例，执行独立 Python 闭环对照，并检查发布元数据一致性。四后端本地验证结果见本文开头。
+CI 配置包含格式检查、wasm / wasm-gc / js / native 四目标的严格检查、构建与测试，运行 demo、waveform、reject_demo、design_report、foc_sim、speed_loop 六个 native 示例，执行独立 Python 电流环及速度环/负载阶跃对照，并检查发布元数据一致性。四后端本地验证结果见本文开头。
 
 ```
 moon check --deny-warn --target wasm-gc

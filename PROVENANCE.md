@@ -30,6 +30,7 @@ power, which this project does not duplicate. See the README for the boundary.
 - The hand-computed baseline at θ=π/6 was calculated by hand from the same
   formulas.
 - `simulation/speed_drive_test.mbt` checks the cascaded simulation against steady-state torque balance and the q-axis voltage equation, independently of the sampled transient output.
+- `scripts/check_speed_load_reference.py` independently reimplements the documented discrete speed/current PI controllers, simplified PMSM and single-inertia load in Python. It compares eight MoonBit response metrics at two speed-loop bandwidths, including the 1 N m load-step dip and recovery; no generated MoonBit fixture is imported.
 - No third-party capture, corpus, or dataset is included.
 
 ## AI assistance
