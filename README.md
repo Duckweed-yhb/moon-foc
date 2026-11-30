@@ -141,6 +141,14 @@ python scripts/check_speed_load_reference.py
 
 参考实现使用不同语言和独立计算路径，目的是降低同一实现自证正确的风险；它不等同于 MATLAB/Simulink、HIL 或真实控制板验证。
 
+### Native 控制步性能回归
+
+```sh
+python scripts/check_control_step_baseline.py
+```
+
+脚本在 release 模式执行固定 30 万步工作负载，包含速度 PI、双电流 PI、前馈、电气模型和机械模型，并取 3 次运行中位数。CI 的 5 秒上限只用于发现数量级性能回退；不同机器的 steps/s 不作为横向性能结论，也不代表 MCU 实时截止期。方法和边界见 [`docs/validation/CONTROL_STEP_BASELINE.md`](./docs/validation/CONTROL_STEP_BASELINE.md)。
+
 ## 浏览器演示
 
 ```sh
@@ -160,6 +168,7 @@ moon test --target js
 moon test --target wasm-gc
 moon test --target wasm
 pwsh scripts/check-release.ps1
+python scripts/check_control_step_baseline.py
 ```
 
 当前 Native、JS、Wasm-GC、Wasm 均为 `186/186`。测试覆盖变换、调制边界、抗饱和、环路设计、闭环动态、弱磁、采样重构、异常参数和数值回归。

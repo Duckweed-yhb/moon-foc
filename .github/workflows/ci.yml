@@ -76,6 +76,11 @@ jobs:
       - name: Run timestep stability scan
         run: moon run examples/stability_scan --target native
 
+      # 固定 30 万控制步的纵向性能基线；阈值故意较宽，只拦截数量级回归，
+      # 不把共享 runner 的读数冒充 MCU 实时性能。
+      - name: Run native control-step performance baseline
+        run: python3 scripts/check_control_step_baseline.py
+
       # 独立 Python 模型按 README 中的离散 PI 与 q 轴 RL 方程重算 0.2 s 轨迹，
       # 与 MoonBit 示例的 10 个采样点及终值逐项对账。
       - name: Compare closed loop with independent Python reference
