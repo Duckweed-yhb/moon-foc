@@ -64,6 +64,18 @@ jobs:
       - name: Run examples/foc_sim
         run: moon run examples/foc_sim --target native
 
+      - name: Run decoupling feedforward comparison
+        run: moon run examples/feedforward_loop --target native
+
+      - name: Run field-weakening comparison
+        run: moon run examples/weak_flux_loop --target native
+
+      - name: Run current-sampling reconstruction example
+        run: moon run examples/sampling_loop --target native
+
+      - name: Run timestep stability scan
+        run: moon run examples/stability_scan --target native
+
       # 独立 Python 模型按 README 中的离散 PI 与 q 轴 RL 方程重算 0.2 s 轨迹，
       # 与 MoonBit 示例的 10 个采样点及终值逐项对账。
       - name: Compare closed loop with independent Python reference
